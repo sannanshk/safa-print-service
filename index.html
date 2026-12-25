@@ -203,7 +203,7 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
   <p id="adminMessage" class="status" role="status"></p>
 </section>
 <div id="toolApp" hidden>
-  <div class="user-bar"><span id="welcomeUser">Signed in</span><span id="roleLabel" class="role-pill">OPERATOR</span><button id="toolLogout" class="secondary small" type="button">Logout</button></div>
+  <div class="user-bar"><span id="welcomeUser">Signed in</span><span id="roleLabel" class="role-pill">OPERATOR</span><button id="operatorToolsToggle" class="secondary small" type="button" hidden>Operator Tools</button><button id="toolLogout" class="secondary small" type="button">Logout</button></div>
 
 <header><h1>SAFA PRINT SERVICE</h1><p>Aadhaar PVC card print layout</p><p class="admin-credit">Admin: Sannan Nurani Shaikh</p></header>
 <p>Files aapke phone ya computer mein hi rehti hain, kahin upload nahi hoti.</p>
@@ -404,13 +404,14 @@ $('print').onclick=()=>{
 
     byId("authScreen").hidden=true;
     const isAdmin = profile.role === "admin";
-    byId("adminPanel").hidden=!isAdmin;
+    byId("adminPanel").hidden=true;
+    byId("operatorToolsToggle").hidden=!isAdmin;
+    byId("operatorToolsToggle").textContent="Operator Tools";
     byId("toolApp").hidden=false;
     byId("welcomeUser").textContent = "Signed in: " + (profile.email || user.email || "");
     byId("roleLabel").textContent = isAdmin ? "ADMIN" : "OPERATOR";
     if (isAdmin) {
-      setMessage("adminMessage", "Signed in as administrator. You can use all services below.");
-      loadOperators();
+      setMessage("adminMessage", "Signed in as administrator.");
     }
   }
 
@@ -433,6 +434,7 @@ $('print').onclick=()=>{
     await client.auth.signOut();
     byId("authScreen").hidden=false;
     byId("adminPanel").hidden=true;
+    byId("operatorToolsToggle").hidden=true;
     byId("toolApp").hidden=true;
     byId("loginPassword").value="";
     setMessage("authMessage","You have been logged out.");
@@ -537,7 +539,13 @@ $('print').onclick=()=>{
   }
 
   byId("refreshOperators").addEventListener("click", loadOperators);
-    byId("adminLogout").addEventListener("click",logout);
+    byId("operatorToolsToggle").addEventListener("click",() => {
+    const panel = byId("adminPanel");
+    panel.hidden = !panel.hidden;
+    byId("operatorToolsToggle").textContent = panel.hidden ? "Operator Tools" : "Close Operator Tools";
+    if (!panel.hidden) loadOperators();
+  });
+  byId("adminLogout").addEventListener("click",logout);
   byId("toolLogout").addEventListener("click",logout);
 
   client.auth.onAuthStateChange((_event,session) => {
