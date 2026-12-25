@@ -110,6 +110,24 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
 @media(max-width:520px){.panel-heading,.operator-row{align-items:flex-start;flex-direction:column}.user-bar{flex-wrap:wrap}}
 </style>
 
+
+<style>
+/* Compact PVC preview + side-by-side editing workspace */
+#c0,#c1{display:block;width:100%;max-width:380px;height:auto;margin:14px auto;justify-self:center}
+#s0,#s1{box-sizing:border-box;background:#fff;color:#172033;border:1px solid #d8deea;border-radius:14px;padding:14px;margin:10px 0;min-width:0;box-shadow:0 5px 18px #17203312}
+#s0 label,#s1 label{display:block;margin:7px 0;font-size:13px}
+#s0 input[type=range],#s1 input[type=range]{width:100%;margin-top:5px}
+@media screen and (min-width:700px){
+  body{max-width:1100px;grid-template-columns:minmax(260px,.85fr) minmax(330px,1.15fr);column-gap:22px;align-items:start}
+  #c0,#c1{grid-column:1;position:static;max-width:380px;align-self:start}
+  #s0,#s1{grid-column:2;align-self:start;margin:14px 0}
+}
+@media screen and (max-width:699px){
+  #c0,#c1{max-width:min(100%,340px)}
+  #s0,#s1{width:100%}
+}
+</style>
+
 </head>
 <body>
 <section id="authScreen" class="auth-card">
