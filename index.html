@@ -474,6 +474,22 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
 }
 </style>
 
+
+<style>
+@media screen {
+  .privacy-note{
+    text-align:center!important;
+    width:100%!important;
+    margin:18px auto 22px!important;
+    color:#dceaff!important;
+    font-size:clamp(13px,1.6vw,16px)!important;
+    font-weight:600!important;
+    letter-spacing:.015em!important;
+    text-shadow:0 1px 5px #0008!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <section id="authScreen" class="auth-card">
@@ -509,7 +525,7 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
   <div class="user-bar"><span id="welcomeUser">Signed in</span><span id="roleLabel" class="role-pill">OPERATOR</span><button id="operatorToolsToggle" class="secondary small" type="button" hidden>Operator Tools</button><button id="toolLogout" class="secondary small" type="button">Logout</button></div>
 
 <header><h1>SAFA PRINT SERVICE</h1><p>Aadhaar PVC card print layout</p><p class="admin-credit">Admin: Sannan Nurani Shaikh</p></header>
-<p>Files aapke phone ya computer mein hi rehti hain, kahin upload nahi hoti.</p>
+<p class="privacy-note">Your files stay on your phone or computer. They are never uploaded.</p>
 <label>Original Aadhaar PDF<input type="file" id="pdf" accept="application/pdf"></label>
 <label>PDF password<input type="password" id="pw"></label>
 <button id="open">Front aur back banayein</button>
