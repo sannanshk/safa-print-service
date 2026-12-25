@@ -132,6 +132,16 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
 }
 </style>
 
+
+<style>
+/* Match the dark-blue phone theme on desktop screens */
+@media screen and (min-width:700px){
+  body{background:linear-gradient(145deg,#080d20,#1a1038 50%,#06251f);background-attachment:fixed;color:#eef0ff}
+  input:not([type=range]){background:#171d38;color:#eef0ff;border-color:#344365}
+  input{accent-color:#6d28d9}
+  fieldset{background:#17223a;color:#e8edf7;border-color:#344365}
+}
+</style>
 </head>
 <body>
 <section id="authScreen" class="auth-card">
