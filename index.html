@@ -298,3 +298,92 @@ $('print').onclick=()=>{
 </script>
 
 </div>
+
+
+<!-- Supabase authentication setup -->
+<script>
+(() => {
+  const SUPABASE_URL = "https://fpbcldgksunvtqxeaswd.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JqfOcrEuubNsCtu6OiWLZw_rM1p19Fc";
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const byId = (id) => document.getElementById(id);
+  const setMessage = (id, message) => { const el=byId(id); if(el) el.textContent=message||""; };
+
+  async function showSignedInUser(session) {
+    const user = session && session.user;
+    if (!user) {
+      byId("authScreen").hidden=false;
+      byId("adminPanel").hidden=true;
+      byId("toolApp").hidden=true;
+      return;
+    }
+    const {data: profile, error} = await client
+      .from("profiles")
+      .select("email, role, is_active")
+      .eq("id", user.id)
+      .single();
+
+    if (error || !profile) {
+      await client.auth.signOut();
+      setMessage("authMessage", "Profile access is not ready. Please contact the administrator.");
+      byId("authScreen").hidden=false;
+      return;
+    }
+    if (profile.is_active !== true) {
+      await client.auth.signOut();
+      setMessage("authMessage", "This account is inactive. Please contact the administrator.");
+      byId("authScreen").hidden=false;
+      return;
+    }
+
+    byId("authScreen").hidden=true;
+    const isAdmin = profile.role === "admin";
+    byId("adminPanel").hidden=!isAdmin;
+    byId("toolApp").hidden=isAdmin;
+    if (isAdmin) {
+      setMessage("adminMessage", "Signed in as administrator.");
+    } else {
+      byId("welcomeUser").textContent = "Signed in: " + (profile.email || user.email || "");
+      byId("roleLabel").textContent = "OPERATOR";
+    }
+  }
+
+  byId("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button=byId("loginButton");
+    button.disabled=true;
+    setMessage("authMessage","Signing in…");
+    const {data,error}=await client.auth.signInWithPassword({
+      email:byId("loginEmail").value.trim(),
+      password:byId("loginPassword").value
+    });
+    button.disabled=false;
+    if(error){setMessage("authMessage",error.message);return;}
+    setMessage("authMessage","");
+    await showSignedInUser(data.session);
+  });
+
+  async function logout() {
+    await client.auth.signOut();
+    byId("authScreen").hidden=false;
+    byId("adminPanel").hidden=true;
+    byId("toolApp").hidden=true;
+    byId("loginPassword").value="";
+    setMessage("authMessage","You have been logged out.");
+  }
+  byId("adminLogout").addEventListener("click",logout);
+  byId("toolLogout").addEventListener("click",logout);
+
+  client.auth.onAuthStateChange((_event,session) => {
+    if(session) showSignedInUser(session);
+    else {
+      byId("authScreen").hidden=false;
+      byId("adminPanel").hidden=true;
+      byId("toolApp").hidden=true;
+    }
+  });
+
+  client.auth.getSession().then(({data}) => showSignedInUser(data.session));
+})();
+</script>
+
