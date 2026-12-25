@@ -371,7 +371,74 @@ $('print').onclick=()=>{
     byId("loginPassword").value="";
     setMessage("authMessage","You have been logged out.");
   }
-  byId("adminLogout").addEventListener("click",logout);
+  // Admin operator management
+  async function loadOperators() {
+    const list = byId("operatorList");
+    list.textContent = "Loading operators…";
+    const { data, error } = await client
+      .from("profiles")
+      .select("id,email,is_active,created_at")
+      .eq("role", "operator")
+      .order("created_at", { ascending: false });
+    if (error) {
+      list.textContent = "Could not load operators: " + error.message;
+      return;
+    }
+    if (!data || data.length === 0) {
+      list.textContent = "No operators found yet.";
+      return;
+    }
+    list.replaceChildren();
+    data.forEach((operator) => {
+      const row = document.createElement("div");
+      row.className = "operator-row";
+      const info = document.createElement("div");
+      const name = document.createElement("strong");
+      name.textContent = operator.email || "Operator";
+      const email = document.createElement("small");
+      email.textContent = operator.email || "";
+      info.append(name, email);
+      const status = document.createElement("span");
+      status.className = operator.is_active ? "state-active" : "state-disabled";
+      status.textContent = operator.is_active ? "ACTIVE" : "INACTIVE";
+      row.append(info, status);
+      list.append(row);
+    });
+  }
+
+  byId("operatorForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = byId("addOperatorButton");
+    button.disabled = true;
+    setMessage("adminMessage", "Creating operator account…");
+    const { data, error } = await client.functions.invoke("create-operator", {
+      body: {
+        full_name: byId("operatorName").value.trim(),
+        email: byId("operatorEmail").value.trim(),
+        password: byId("operatorPassword").value
+      }
+    });
+    button.disabled = false;
+    if (error) {
+      let detail = error.message || "Could not create operator.";
+      try {
+        const body = await error.context.json();
+        if (body && body.error) detail = body.error;
+      } catch (_) {}
+      setMessage("adminMessage", "Create failed: " + detail);
+      return;
+    }
+    if (data && data.error) {
+      setMessage("adminMessage", "Create failed: " + data.error);
+      return;
+    }
+    byId("operatorForm").reset();
+    setMessage("adminMessage", "Operator account created successfully.");
+    await loadOperators();
+  });
+
+  byId("refreshOperators").addEventListener("click", loadOperators);
+    byId("adminLogout").addEventListener("click",logout);
   byId("toolLogout").addEventListener("click",logout);
 
   client.auth.onAuthStateChange((_event,session) => {
