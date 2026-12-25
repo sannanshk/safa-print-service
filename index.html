@@ -142,6 +142,27 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
   fieldset{background:#17223a;color:#e8edf7;border-color:#344365}
 }
 </style>
+
+<style>
+/* Premium 3D header treatment */
+@media screen and (min-width:700px){
+  header{
+    position:relative;
+    background:linear-gradient(145deg,#07152f 0%,#12366b 48%,#07152f 100%);
+    border:1px solid #42618e;
+    border-bottom:6px solid #d6a63d;
+    border-radius:20px;
+    transform:perspective(900px) rotateX(5deg);
+    transform-origin:center top;
+    box-shadow:0 5px 0 #071126,0 10px 0 #0a1d3c,0 18px 28px #0009,inset 0 2px 0 #ffffff30;
+  }
+  header h1{
+    text-shadow:0 1px 0 #fff1bd,0 2px 0 #c99b35,0 3px 0 #9c7020,0 5px 0 #654712,0 9px 12px #000b;
+    filter:drop-shadow(0 2px 2px #0008);
+  }
+  header p{text-shadow:0 2px 4px #0009}
+}
+</style>
 </head>
 <body>
 <section id="authScreen" class="auth-card">
