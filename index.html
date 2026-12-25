@@ -403,13 +403,12 @@ $('print').onclick=()=>{
     byId("authScreen").hidden=true;
     const isAdmin = profile.role === "admin";
     byId("adminPanel").hidden=!isAdmin;
-    byId("toolApp").hidden=isAdmin;
+    byId("toolApp").hidden=false;
+    byId("welcomeUser").textContent = "Signed in: " + (profile.email || user.email || "");
+    byId("roleLabel").textContent = isAdmin ? "ADMIN" : "OPERATOR";
     if (isAdmin) {
-      setMessage("adminMessage", "Signed in as administrator.");
+      setMessage("adminMessage", "Signed in as administrator. You can use all services below.");
       loadOperators();
-    } else {
-      byId("welcomeUser").textContent = "Signed in: " + (profile.email || user.email || "");
-      byId("roleLabel").textContent = "OPERATOR";
     }
   }
 
