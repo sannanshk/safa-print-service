@@ -107,6 +107,12 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
 .operator-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #e2e8f0}
 .operator-row strong{display:block}.operator-row small{color:#64748b}
 .state-active{color:#15803d;font-weight:800}.state-disabled{color:#b91c1c;font-weight:800}
+.operator-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.operator-actions button{width:auto!important;padding:8px 11px!important;font-size:12px}
+.operator-actions .danger{background:#b91c1c!important;color:#fff!important}
+.operator-actions .activate{background:#15803d!important;color:#fff!important}
+@media(max-width:520px){.operator-actions{width:100%;justify-content:flex-start}.operator-actions button{flex:1}}
+
 .user-bar{max-width:1040px;margin:0 auto 14px;padding:10px 14px;background:#fff;border-radius:12px;color:#172033}
 .role-pill{font-size:11px;font-weight:900;background:#dbeafe;color:#1e40af;border-radius:20px;padding:5px 9px}
 @media(max-width:520px){.panel-heading,.operator-row{align-items:flex-start;flex-direction:column}.user-bar{flex-wrap:wrap}}
@@ -459,7 +465,20 @@ $('print').onclick=()=>{
       const status = document.createElement("span");
       status.className = operator.is_active ? "state-active" : "state-disabled";
       status.textContent = operator.is_active ? "ACTIVE" : "INACTIVE";
-      row.append(info, status);
+      const actions = document.createElement("div");
+      actions.className = "operator-actions";
+      const stateButton = document.createElement("button");
+      stateButton.type = "button";
+      stateButton.className = operator.is_active ? "secondary" : "activate";
+      stateButton.textContent = operator.is_active ? "Deactivate" : "Activate";
+      stateButton.addEventListener("click", () => manageOperator(operator.id, operator.is_active ? "deactivate" : "activate"));
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "danger";
+      deleteButton.textContent = "Delete";
+      deleteButton.addEventListener("click", () => manageOperator(operator.id, "delete"));
+      actions.append(stateButton, deleteButton);
+      row.append(info, status, actions);
       list.append(row);
     });
   }
@@ -494,6 +513,26 @@ $('print').onclick=()=>{
     setMessage("adminMessage", "Operator account created successfully.");
     await loadOperators();
   });
+
+  async function manageOperator(userId, action) {
+    const isDelete = action === "delete";
+    const promptText = isDelete
+      ? "Permanently delete this operator? This cannot be undone."
+      : (action === "deactivate" ? "Deactivate this operator? They will no longer be able to log in." : "Activate this operator account?");
+    if (!window.confirm(promptText)) return;
+    setMessage("adminMessage", isDelete ? "Deleting operator…" : "Updating operator access…");
+    const { data, error } = await client.functions.invoke("manage-operator", {
+      body: { user_id: userId, action }
+    });
+    if (error || (data && data.error)) {
+      let detail = data?.error || error?.message || "Request failed.";
+      try { if (error?.context) { const body = await error.context.json(); if (body?.error) detail = body.error; } } catch (_) {}
+      setMessage("adminMessage", "Could not " + action + " operator: " + detail);
+      return;
+    }
+    setMessage("adminMessage", isDelete ? "Operator permanently deleted." : (action === "deactivate" ? "Operator deactivated." : "Operator activated."));
+    await loadOperators();
+  }
 
   byId("refreshOperators").addEventListener("click", loadOperators);
     byId("adminLogout").addEventListener("click",logout);
