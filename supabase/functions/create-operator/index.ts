@@ -69,7 +69,6 @@ Deno.serve(async (req) => {
       .insert({
         id: created.user.id,
         email,
-        full_name,
         role: "operator",
         is_active: true,
       });
