@@ -374,7 +374,23 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
   }
 }
 </style>
-\n</head>
+
+<style>
+/* Compact the SAFA title banner to the text width */
+@media screen {
+  header{
+    width:fit-content!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    justify-self:center!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    padding:28px clamp(18px,4vw,48px)!important;
+  }
+}
+</style>
+
+</head>
 <body>
 <section id="authScreen" class="auth-card">
   <div class="auth-brand">SAFA PRINT SERVICE</div>
