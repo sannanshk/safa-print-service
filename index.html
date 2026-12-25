@@ -326,6 +326,41 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
 }
 </style>
 
+
+<style>
+/* Cleaner header: remove the streak line and upgrade subtitle/admin credit */
+@media screen {
+  body::after{
+    animation:none!important;
+    background:
+      radial-gradient(circle at 82% 12%,#8bbcff20 0,transparent 24%),
+      radial-gradient(ellipse at 12% 82%,#164b8b55 0,transparent 42%)!important;
+  }
+  header p{
+    font-size:clamp(17px,2.8vw,23px)!important;
+    font-weight:700!important;
+    letter-spacing:.09em!important;
+    line-height:1.45!important;
+    color:#e8f5ff!important;
+    text-shadow:0 2px 0 #163b65,0 4px 10px #000c!important;
+    margin-top:12px!important;
+  }
+  header p.admin-credit{
+    display:inline-block;
+    margin:14px auto 0!important;
+    padding:9px 20px!important;
+    border-radius:30px!important;
+    background:linear-gradient(180deg,#234d78,#102b4c)!important;
+    color:#ffe3a0!important;
+    font-size:clamp(15px,2.2vw,20px)!important;
+    font-weight:800!important;
+    letter-spacing:.06em!important;
+    text-shadow:0 1px 0 #694d1b,0 3px 7px #000b!important;
+    box-shadow:0 3px 0 #071a32,0 7px 15px #0007,inset 0 1px 0 #ffffff35!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <section id="authScreen" class="auth-card">
