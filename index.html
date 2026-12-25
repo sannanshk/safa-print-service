@@ -342,6 +342,7 @@ $('print').onclick=()=>{
     byId("toolApp").hidden=isAdmin;
     if (isAdmin) {
       setMessage("adminMessage", "Signed in as administrator.");
+      loadOperators();
     } else {
       byId("welcomeUser").textContent = "Signed in: " + (profile.email || user.email || "");
       byId("roleLabel").textContent = "OPERATOR";
