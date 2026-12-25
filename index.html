@@ -121,6 +121,8 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
 
 <style>
 /* PVC editor: preview and controls are children of #toolApp */
+[hidden]{display:none!important}
+#toolApp:not([hidden]){display:grid!important}
 #toolApp{width:100%;min-width:0}
 #c0,#c1{display:block;width:100%;max-width:430px;height:auto;margin:14px auto;justify-self:center;align-self:start}
 #s0,#s1{box-sizing:border-box;width:100%;min-width:0;background:#fff;color:#172033;border:1px solid #d8deea;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 5px 18px #17203312}
