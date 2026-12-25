@@ -450,6 +450,30 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
 }
 </style>
 
+
+<style>
+/* Blend the dark side gutters into the same full-screen starry background */
+@media screen {
+  html{
+    min-height:100%;
+    background:linear-gradient(145deg,#030b1b 0%,#071a38 48%,#0b2450 100%)!important;
+    background-attachment:fixed!important;
+  }
+  body{
+    max-width:none!important;
+    width:100%!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+    background:transparent!important;
+  }
+  #toolApp{
+    max-width:1200px;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <section id="authScreen" class="auth-card">
