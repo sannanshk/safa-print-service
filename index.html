@@ -361,7 +361,20 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
 }
 </style>
 
-</head>
+
+<style>
+/* Remove the long side shadow/edge lines around the main banner */
+@media screen {
+  header{
+    border:0!important;
+    border-bottom:4px solid #e8c477!important;
+    box-shadow:0 10px 22px #0005,inset 0 1px 0 #ffffff22!important;
+    transform:none!important;
+    outline:none!important;
+  }
+}
+</style>
+\n</head>
 <body>
 <section id="authScreen" class="auth-card">
   <div class="auth-brand">SAFA PRINT SERVICE</div>
