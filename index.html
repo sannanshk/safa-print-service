@@ -390,6 +390,34 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
 }
 </style>
 
+
+<style>
+/* Add visible four-point twinkling stars to the moving night-sky background */
+@media screen {
+  body::before{
+    background-image:
+      radial-gradient(2px 2px at 8% 18%,#fff 98%,transparent),
+      radial-gradient(1.5px 1.5px at 22% 72%,#c9e4ff 98%,transparent),
+      radial-gradient(2px 2px at 39% 34%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 58% 12%,#d9eaff 98%,transparent),
+      radial-gradient(2px 2px at 76% 64%,#fff 98%,transparent),
+      radial-gradient(1.5px 1.5px at 91% 28%,#c9e4ff 98%,transparent),
+      radial-gradient(1px 1px at 67% 88%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 14% 91%,#d9eaff 98%,transparent),
+      radial-gradient(ellipse 2px 10px at 18% 25%,#fff 98%,transparent),
+      radial-gradient(ellipse 10px 2px at 18% 25%,#fff 98%,transparent),
+      radial-gradient(ellipse 2px 8px at 72% 18%,#d9efff 98%,transparent),
+      radial-gradient(ellipse 8px 2px at 72% 18%,#d9efff 98%,transparent),
+      radial-gradient(ellipse 2px 9px at 88% 72%,#fff 98%,transparent),
+      radial-gradient(ellipse 9px 2px at 88% 72%,#fff 98%,transparent),
+      radial-gradient(ellipse 2px 7px at 43% 83%,#c9e4ff 98%,transparent),
+      radial-gradient(ellipse 7px 2px at 43% 83%,#c9e4ff 98%,transparent);
+    background-size:310px 260px,370px 320px,430px 350px,290px 310px,390px 280px,340px 330px,460px 390px,350px 300px,520px 420px,520px 420px,610px 480px,610px 480px,700px 540px,700px 540px,560px 460px,560px 460px!important;
+    animation:nightSkyFlow 32s linear infinite,starGlow 2.8s ease-in-out infinite alternate!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <section id="authScreen" class="auth-card">
