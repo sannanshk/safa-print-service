@@ -171,6 +171,95 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
   header p{text-shadow:0 2px 4px #0009}
 }
 </style>
+
+<style>
+/* SAFA midnight navy animated starfield + premium 3D surfaces */
+@media screen {
+  :root{color-scheme:dark;--bg:#061329;--fg:#edf5ff;--box:#101f3b;--ac:#62a8ff;--sun:#f4c96b}
+  html{background:#061329}
+  body{
+    position:relative;isolation:isolate;overflow-x:hidden;
+    background:linear-gradient(145deg,#030b1b 0%,#071a38 48%,#0b2450 100%)!important;
+    background-attachment:fixed!important;color:#edf5ff!important;
+    font-family:Montserrat,system-ui,sans-serif;
+  }
+  body::before{
+    content:"";position:fixed;inset:-35%;z-index:-1;pointer-events:none;
+    background-image:
+      radial-gradient(2px 2px at 8% 18%,#fff 98%,transparent),
+      radial-gradient(1.5px 1.5px at 22% 72%,#c9e4ff 98%,transparent),
+      radial-gradient(2px 2px at 39% 34%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 58% 12%,#d9eaff 98%,transparent),
+      radial-gradient(2px 2px at 76% 64%,#fff 98%,transparent),
+      radial-gradient(1.5px 1.5px at 91% 28%,#c9e4ff 98%,transparent),
+      radial-gradient(1px 1px at 67% 88%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 14% 91%,#d9eaff 98%,transparent);
+    background-size:310px 260px,370px 320px,430px 350px,290px 310px,390px 280px,340px 330px,460px 390px,350px 300px;
+    opacity:.8;animation:starDrift 90s linear infinite,starGlow 4s ease-in-out infinite alternate;
+  }
+  body::after{
+    content:"";position:fixed;z-index:-1;pointer-events:none;inset:0;
+    background:radial-gradient(circle at 82% 12%,#8bbcff22 0,transparent 24%),radial-gradient(ellipse at 12% 82%,#164b8b55 0,transparent 42%);
+  }
+  @keyframes starDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-90px,70px,0)}}
+  @keyframes starGlow{from{opacity:.48}to{opacity:.95}}
+  header{
+    position:relative;isolation:isolate;overflow:hidden;
+    background:linear-gradient(135deg,#07152f 0%,#123c76 48%,#07152f 100%)!important;
+    border:1px solid #83baff88;border-bottom:5px solid #f2c66d!important;
+    border-radius:22px!important;padding:30px 16px!important;
+    transform:perspective(1000px) rotateX(7deg) translateY(0);
+    box-shadow:0 5px 0 #061126,0 11px 0 #0a2145,0 22px 34px #0009,inset 0 2px 0 #ffffff35,inset 0 -10px 24px #020a1b88!important;
+  }
+  header::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(115deg,transparent 15%,#ffffff12 42%,transparent 62%);
+  }
+  header h1{
+    font-weight:900!important;letter-spacing:.075em!important;
+    color:#fff1bd!important;
+    text-shadow:0 1px 0 #fff8d9,0 2px 0 #d9b75e,0 3px 0 #a47b2d,0 5px 0 #6d4a16,0 8px 0 #3c2a13,0 13px 18px #000e!important;
+    filter:drop-shadow(0 4px 5px #0009)!important;
+  }
+  header p{color:#d9eaff!important;text-shadow:0 2px 5px #000b;letter-spacing:.12em!important}
+  h2,h3{color:#f4d58b;text-shadow:0 1px 0 #fff2c5,0 2px 0 #9b7536,0 4px 8px #000b}
+  .auth-card,.admin-card,#s0,#s1,.user-bar{
+    background:linear-gradient(145deg,#122746ed,#08172fed)!important;
+    color:#edf5ff!important;border:1px solid #6d94c866!important;
+    box-shadow:0 5px 0 #040d1d,0 12px 24px #0008,inset 0 1px 0 #ffffff20!important;
+    border-radius:17px!important;
+  }
+  .auth-card p,.operator-row small{color:#bdcce2!important}
+  .auth-brand,.eyebrow{color:#f2cf79!important}
+  .operator-form{background:#07162e!important;border:1px solid #42618b}
+  .operator-row{border-color:#314b70!important}
+  .role-pill{background:#183e70!important;color:#d8eaff!important;border:1px solid #6da9ee66}
+  label{color:#e3edff}
+  input:not([type=range]),.auth-card input,.admin-card input{
+    background:#09172d!important;color:#f4f8ff!important;border:1px solid #5478a7!important;
+    box-shadow:inset 0 3px 8px #0008,0 2px 5px #ffffff08!important;
+  }
+  button{
+    border:1px solid #83baff88!important;border-radius:12px!important;
+    background:linear-gradient(145deg,#347bd0,#16437f)!important;color:#fff!important;
+    box-shadow:0 4px 0 #09264c,0 8px 16px #0007,inset 0 1px 0 #ffffff40!important;
+    transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+  }
+  button:hover{filter:brightness(1.15);transform:translateY(-2px)}
+  button:active{transform:translateY(3px);box-shadow:0 1px 0 #09264c!important}
+  #print,#slip{background:linear-gradient(145deg,#ffe29a,#c58b28)!important;color:#201707!important;border-color:#fff0bd!important;box-shadow:0 4px 0 #795116,0 8px 16px #0007!important}
+  .secondary{background:linear-gradient(145deg,#294362,#152b48)!important;color:#eaf3ff!important}
+  .operator-actions .danger{background:linear-gradient(145deg,#d64d5b,#8e1f32)!important}
+  .operator-actions .activate{background:linear-gradient(145deg,#239c78,#11634e)!important}
+  #s0,#s1{border-color:#5075a5!important}
+  canvas{box-shadow:0 3px 0 #45668e,0 9px 22px #0009!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body::before{animation:none!important}
+  button{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <section id="authScreen" class="auth-card">
