@@ -665,7 +665,12 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
 const $=id=>document.getElementById(id), S=5;
 let page=null;
 const designs=[null,null];
-const sides=[{cx:54,cy:589,cw:260,ch:165,e:0,x:3,y:6,w:96},{cx:318,cy:589,cw:260,ch:165,e:0,x:5,y:5,w:97}];
+const isMobileCrop=window.matchMedia('(max-width:699px)').matches;
+const cropStorageKey=isMobileCrop?'safaCrop2Mobile':'safaCrop2';
+const mobileCropPreset={cx:56,cy:566,cw:259,ch:160,e:0.5,x:5,y:7,w:91};
+const sides=isMobileCrop
+  ?[ {...mobileCropPreset},{...mobileCropPreset} ]
+  :[{cx:54,cy:589,cw:260,ch:165,e:0,x:3,y:6,w:96},{cx:318,cy:589,cw:260,ch:165,e:0,x:5,y:5,w:97}];
 const names={x:['Card left–right',-20,80],y:['Card upar–neeche',-20,80],w:['Card ka size',30,120],cx:['Cut: left–right khiskayein',0,600],cy:['Cut: upar–neeche khiskayein',0,842],e:['Kinara safai (safed border)',0,15],cw:['Cut ki chaudai',50,400],ch:['Cut ki lambai',30,300]};
 // kinare ki kaali (poori ya dashed) line ke andar se crop
 function trim(s){
@@ -685,7 +690,7 @@ function trim(s){
   const l=scan(w,h,(k,j)=>dark(k,j)),r=scan(w,h,(k,j)=>dark(w-1-k,j));
   return [x+l,y+t,w-l-r,h-t-b];
 }
-try{JSON.parse(localStorage.getItem('safaCrop2')).forEach((c,i)=>Object.assign(sides[i],c))}catch(e){}
+try{JSON.parse(localStorage.getItem(cropStorageKey)).forEach((c,i)=>Object.assign(sides[i],c))}catch(e){}
 // card ka size wahi rehta hai, sirf kinare ki line safed hoti hai
 function clean(px,py,pw,ph,edge){
   const c=document.createElement('canvas'),w=c.width=Math.round(pw),h=c.height=Math.round(ph);
@@ -720,7 +725,7 @@ function draw(i){
     g.globalCompositeOperation='source-over';
   }
 }
-function save(){try{localStorage.setItem('safaCrop2',JSON.stringify(sides))}catch(e){}}
+function save(){try{localStorage.setItem(cropStorageKey,JSON.stringify(sides))}catch(e){}}
 sides.forEach((s,i)=>{
   for(const k in names){
     const [t,min,max]=names[k],l=document.createElement('label'),r=document.createElement('input');
