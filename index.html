@@ -490,6 +490,21 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
 }
 </style>
 
+
+<style>
+/* Keep the current Aadhaar card previews, lock crop settings and hide adjustment sliders */
+@media screen {
+  #s0,#s1{display:none!important}
+  #toolApp>#c0,#toolApp>#c1{
+    grid-column:1/-1!important;
+    justify-self:center!important;
+    width:100%!important;
+    max-width:475px!important;
+    margin:14px auto!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <section id="authScreen" class="auth-card">
@@ -554,7 +569,7 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
 const $=id=>document.getElementById(id), S=5;
 let page=null;
 const designs=[null,null];
-const sides=[{cx:45.5,cy:575,cw:257.5,ch:160,e:0,x:1.5,y:4.5,w:93.5},{cx:305,cy:575,cw:257.5,ch:160,e:0,x:1.5,y:4.5,w:93.5}];
+const sides=[{cx:54,cy:589,cw:260,ch:165,e:0,x:3,y:6,w:96},{cx:318,cy:589,cw:260,ch:165,e:0,x:5,y:5,w:97}];
 const names={x:['Card left–right',-20,80],y:['Card upar–neeche',-20,80],w:['Card ka size',30,120],cx:['Cut: left–right khiskayein',0,600],cy:['Cut: upar–neeche khiskayein',0,842],e:['Kinara safai (safed border)',0,15],cw:['Cut ki chaudai',50,400],ch:['Cut ki lambai',30,300]};
 // kinare ki kaali (poori ya dashed) line ke andar se crop
 function trim(s){
