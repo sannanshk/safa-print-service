@@ -572,6 +572,36 @@ input:not([type=range]){background:#171d38;color:#eef0ff}
 }
 </style>
 
+
+<style>
+/* Mobile adjustment mode: show Front and Back crop sliders for user tuning.
+   Desktop/PC layout is not modified. */
+@media screen and (max-width:699px) {
+  #toolApp:not([hidden]) > #c0 {grid-column:1!important;grid-row:20!important}
+  #toolApp:not([hidden]) > #c1 {grid-column:2!important;grid-row:20!important}
+  #toolApp:not([hidden]) > #s0 {
+    display:block!important;
+    grid-column:1/-1!important;
+    grid-row:21!important;
+    width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    margin:8px 0!important;
+  }
+  #toolApp:not([hidden]) > #s1 {
+    display:block!important;
+    grid-column:1/-1!important;
+    grid-row:22!important;
+    width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    margin:8px 0!important;
+  }
+  #s0 label,#s1 label{display:block!important;margin:10px 0!important;font-size:12px!important}
+  #s0 input[type=range],#s1 input[type=range]{display:block!important;width:100%!important;min-height:28px!important}
+}
+</style>
+
 </head>
 <body>
 <section id="authScreen" class="auth-card">
